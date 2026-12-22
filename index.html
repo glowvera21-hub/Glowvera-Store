@@ -1,4 +1,6 @@
 
+<link rel="manifest" href="/Glowvera-Store/manifest.json">
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -121,3 +123,17 @@ window.open('https://wa.me/923705189137?text='+encodeURIComponent(message),'_bla
 </script>
 </body>
 </html>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/Glowvera-Store/sw.js"
+    ).then(() => {
+      console.log("Glowvera App Ready!");
+    }).catch(error => {
+      console.log("App Error:", error);
+    });
+  });
+}
+</script>
