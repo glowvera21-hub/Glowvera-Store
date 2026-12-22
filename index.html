@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174c39">
+<title>Glowvera Natural Beauty</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff;color:#24372c}
+header{background:#174c39;color:white;padding:20px;text-align:center}
+header h1{letter-spacing:4px;margin:0}
+header p{font-size:12px;letter-spacing:3px}
+.hero{background:#eaf2e9;text-align:center;padding:40px 15px}
+.hero h2{color:#174c39;font-size:30px}
+button{background:#174c39;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer}
+main{padding:18px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{border:1px solid #e0e8df;border-radius:12px;padding:12px;text-align:center}
+.pic{font-size:48px;background:#edf4ec;padding:25px 0;border-radius:8px}
+.product h3{font-size:15px;color:#174c39}
+.product p{font-size:12px;color:#777}
+.product button{width:100%;font-size:12px}
+#cart{background:#edf4ec;padding:18px;margin-top:20px;border-radius:12px}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px}
+footer{background:#174c39;color:white;text-align:center;padding:25px;margin-top:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>GLOWVERA</h1>
+<p>NATURAL BEAUTY</p>
+</header>
+
+<section class="hero">
+<h2>Discover Your Natural Glow</h2>
+<p>Beauty care for your everyday routine.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button>
+</section>
+
+<main id="products">
+<h2 style="color:#174c39">Our Products</h2>
+<div class="products">
+<div class="product">
+<div class="pic">🌿</div>
+<h3>Glowvera Acne Facewash</h3>
+<p>Daily facial cleansing care</p>
+<button onclick="add('Glowvera Acne Facewash')">Add to Cart</button>
+</div>
+<div class="product">
+<div class="pic">🌸</div>
+<h3>Glowvera Intimate Care</h3>
+<p>Personal care collection</p>
+<button onclick="add('Glowvera Intimate Care')">Add to Cart</button>
+</div>
+<div class="product">
+<div class="pic">🍃</div>
+<h3>Hair & Moustache Serum</h3>
+<p>Hair and moustache care</p>
+<button onclick="add('Hair & Moustache Serum')">Add to Cart</button>
+</div>
+</div>
+
+<div id="cart">
+<h2 style="color:#174c39">Your Cart</h2>
+<div id="items">Your cart is empty.</div>
+<h3>Customer Details</h3>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Your Mobile Number">
+<textarea id="address" placeholder="Complete Delivery Address"></textarea>
+<button onclick="order()" style="width:100%">Order on WhatsApp</button>
+</div>
+</main>
+
+<footer>
+<h3>GLOWVERA NATURAL BEAUTY</h3>
+<p>Delivery Across Pakistan</p>
+<p>Thank you for choosing Glowvera ❤️</p>
+</footer>
+
+<script>
+let cart=[];
+function add(name){
+let item=cart.find(x=>x.name===name);
+if(item)item.qty++;
+else cart.push({name,qty:1});
+render();
+}
+function render(){
+document.getElementById('items').innerHTML=
+cart.length?cart.map((x,i)=>
+`<p>${x.name} × ${x.qty} <button onclick="removeItem(${i})">Remove</button></p>`
+).join(''):'Your cart is empty.';
+}
+function removeItem(i){
+cart.splice(i,1);
+render();
+}
+function order(){
+let name=document.getElementById('name').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let address=document.getElementById('address').value.trim();
+if(!cart.length||!name||!phone||!address){
+alert('Please complete your cart and customer details.');
+return;
+}
+let message=`Assalam o Alaikum Glowvera!
+I want to place an order.
+
+Name: ${name}
+Phone: ${phone}
+Address: ${address}
+
+Products:
+${cart.map(x=>x.name+' x '+x.qty).join('\n')}
+
+Please confirm total price and delivery charges.`;
+window.open('https://wa.me/923705189137?text='+encodeURIComponent(message),'_blank');
+}
+</script>
+</body>
+</html>
