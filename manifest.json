@@ -1,0 +1,19 @@
+
+{
+  "name": "Glowvera Natural Beauty",
+  "short_name": "Glowvera",
+  "description": "Official Glowvera Natural Beauty Shopping Store",
+  "start_url": "/Glowvera-Store/",
+  "scope": "/Glowvera-Store/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#174c39",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
